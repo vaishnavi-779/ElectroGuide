@@ -9,3 +9,22 @@
 .pcb-launch-button:hover{background:#183c55}
 .pcb-detail-actions a{text-decoration:none;display:inline-flex;align-items:center}
 @media(max-width:700px){.pcb-launch-panel{align-items:stretch;flex-direction:column}.pcb-launch-button{justify-content:space-between}}
+
+/* Interactive learning PCB workspace */
+.pcb-workspace{max-width:1240px;margin:34px auto;padding:0 22px;color:#26333d}
+.pcb-workspace-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:18px}
+.pcb-workspace-heading h2{margin:7px 0;color:#18242e;font-size:clamp(24px,3vw,34px)}
+.pcb-workspace-heading p{max-width:720px;color:#64727d;line-height:1.65;margin:0}
+.pcb-workbench{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;border:1px solid #dce3e9;border-radius:12px;padding:14px;background:#f5f8fa}
+.pcb-palette{display:flex;flex-direction:column;gap:8px}
+.pcb-palette>strong{font-size:14px;margin:4px 0 6px}
+.pcb-palette button{border:1px solid #d3dce3;background:#fff;color:#334450;border-radius:7px;padding:10px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.pcb-palette button:hover{border-color:#7896aa;background:#f4f8fb}
+.pcb-tool-actions{display:grid;gap:7px;margin-top:10px;padding-top:12px;border-top:1px solid #dce3e9}
+.pcb-tool-actions button:first-child{background:#e8f1f7;border-color:#9bb6c8;color:#204c69;font-weight:700}
+.pcb-palette #pcb-workspace-status{font-size:12px;line-height:1.5;color:#5c6b77;background:#fff;border:1px solid #e0e6eb;border-radius:7px;padding:10px;margin:4px 0}
+.pcb-board-wrap{min-width:0;overflow:auto;border:1px solid #d6dfe6;border-radius:9px;background:#fff}
+#pcb-board{display:block;width:100%;min-width:600px;height:auto;touch-action:none}
+.pcb-svg-part{cursor:grab}.pcb-svg-part:active{cursor:grabbing}.pcb-svg-part rect{fill:#eaf0f4;stroke:#49677b;stroke-width:2}.pcb-svg-part text{font:12px Arial,sans-serif;fill:#203746;pointer-events:none}.pcb-svg-pad{fill:#f7c96b;stroke:#785b20;stroke-width:2;cursor:crosshair}.pcb-svg-pad.route-selected{fill:#e56c55;stroke:#8f3021}.pcb-svg-trace{stroke:#c36d35;stroke-width:5;stroke-linecap:round;fill:none}
+.pcb-workspace-note{display:block;color:#6c7882;line-height:1.6;margin:10px 2px}
+@media(max-width:760px){.pcb-workspace-heading{align-items:flex-start;flex-direction:column}.pcb-workbench{grid-template-columns:1fr}.pcb-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pcb-palette>strong,.pcb-tool-actions,#pcb-workspace-status{grid-column:1/-1}.pcb-tool-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
