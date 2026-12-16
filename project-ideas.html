@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElectroGuide | 200 ECE Project Ideas</title><meta name="description" content="200 practical ECE project ideas across beginner, intermediate, advanced and expert levels.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css">
+<style>
+:root{--idea-ink:#1b2832;--idea-muted:#63717c;--idea-line:#dce3e9;--idea-blue:#245a82}
+.idea-page{max-width:1240px;margin:0 auto;padding:36px 22px 70px;color:var(--idea-ink)}
+.idea-hero{padding:36px 0 28px;border-bottom:1px solid var(--idea-line)}
+.idea-kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--idea-blue)}
+.idea-hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:12px 0}
+.idea-hero h1 em{font-style:normal;color:#6a8498}
+.idea-hero p{max-width:760px;color:var(--idea-muted);line-height:1.75;font-size:16px}
+.idea-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}.idea-stats strong{font-size:24px}.idea-stats span{display:block;color:var(--idea-muted);font-size:12px}
+.idea-controls{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:14px;align-items:center;margin:24px 0 12px}
+.idea-controls input{width:100%;padding:13px 15px;border:1px solid var(--idea-line);border-radius:8px;background:white;color:var(--idea-ink);font:inherit}
+.idea-levels{display:flex;gap:7px;flex-wrap:wrap}.idea-levels button{padding:10px 13px;border:1px solid var(--idea-line);border-radius:7px;background:white;color:#53616d;cursor:pointer;font:inherit;font-size:13px}.idea-levels button.active{background:#eaf1f6;border-color:#9bb3c5;color:#204e6d;font-weight:700}
+.idea-count{color:var(--idea-muted);font-size:13px;margin:10px 0 18px}
+.idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.idea-card{border:1px solid var(--idea-line);border-radius:10px;background:#fff;padding:18px;display:flex;flex-direction:column;min-height:250px;transition:transform .16s,border-color .16s}.idea-card:hover{transform:translateY(-2px);border-color:#9bb3c5}
+.idea-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.idea-level{font-size:10px;letter-spacing:1.1px;font-weight:800;color:var(--idea-blue)}.idea-track{font-size:10px;color:#6a7883;background:#f1f4f6;border-radius:20px;padding:5px 8px}
+.idea-card h2{font-size:18px;line-height:1.35;margin:14px 0 8px}.idea-card p{color:#596975;font-size:13px;line-height:1.65;margin:0 0 13px}
+.idea-card details{border-top:1px solid #edf0f2;margin-top:auto;padding-top:11px}.idea-card summary{cursor:pointer;color:var(--idea-blue);font-size:12px;font-weight:700}.idea-detail{padding-top:10px;color:#5c6a75;font-size:12px;line-height:1.6}.idea-detail strong{display:block;color:#314451;margin:8px 0 3px}
+.idea-empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--idea-muted);border:1px dashed var(--idea-line);border-radius:9px}
+.idea-note{margin-top:28px;padding:17px 18px;border:1px solid var(--idea-line);border-radius:9px;background:#f7f9fa;color:#586773;line-height:1.7;font-size:13px}
+@media(max-width:900px){.idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.idea-controls{grid-template-columns:1fr}}
+@media(max-width:600px){.idea-page{padding:24px 14px 50px}.idea-grid{grid-template-columns:1fr}.idea-card{min-height:0}.idea-levels button{flex:1}}
+</style></head>
+<body>
+<header class="site-header"><a href="index.html" class="logo">ElectroGuide</a><nav class="feature-nav"><a href="index.html">Home</a><a href="pcb-designing.html">PCB Designing</a><a href="tools.html">Tools</a><a href="learn.html">Learn</a><a class="active" href="project-ideas.html">Project Ideas</a></nav></header>
+<main class="idea-page">
+<section class="idea-hero"><div class="idea-kicker">ECE PROJECT LIBRARY / 001—200</div><h1>Ideas that turn<br><em>theory into hardware.</em></h1><p>A structured collection of practical Electronics and Communication Engineering projects. Explore circuits, embedded systems, communication, DSP, RF, FPGA, VLSI, robotics, control and power electronics — from first experiments to research-grade builds.</p>
+<div class="idea-stats"><div><strong>200</strong><span>Curated ideas</span></div><div><strong>50</strong><span>Ideas per level</span></div><div><strong>16</strong><span>Engineering tracks</span></div><div><strong>4</strong><span>Difficulty levels</span></div></div></section>
+<div class="idea-controls"><input id="idea-search" type="search" placeholder="Search ideas, tracks or technologies…" autocomplete="off"><div class="idea-levels" id="idea-levels"><button class="active" data-level="ALL">All levels</button><button data-level="BEGINNER">Beginner</button><button data-level="INTERMEDIATE">Intermediate</button><button data-level="ADVANCED">Advanced</button><button data-level="EXPERT">Expert</button></div></div>
+<div class="idea-count" id="idea-count" aria-live="polite"></div><section class="idea-grid" id="idea-grid"></section>
+<div class="idea-note"><strong>How to choose a project:</strong> Match the scope to your semester, available lab equipment, budget and team skills. Start with simulation or low-voltage prototypes, read component datasheets, calculate ratings, document test results and validate safety before connecting real loads. RF transmission, mains power, batteries and biomedical circuits need appropriate supervision and test equipment.</div>
+</main><footer class="site-footer">ElectroGuide — Learn it. Design it. Build it.</footer>
+<script src="project-ideas-data.js"></script><script>
+(() => {
+const source=window.ELECTROGUIDE_IDEAS||{},grid=document.getElementById('idea-grid'),search=document.getElementById('idea-search'),count=document.getElementById('idea-count');
+const levels=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'];let active='ALL';
+const tracks={
+BASIC:['LEDs, resistors, switches, breadboard and a regulated low-voltage supply.','Current limiting, polarity, measurement and safe prototyping.'],
+ANALOG:['Op-amps, resistors, capacitors, diodes, transistors and a signal source.','Biasing, gain, frequency response, filtering and analogue measurements.'],
+SENSORS:['Sensor module, microcontroller/ADC, pull-ups, display and calibrated reference.','Calibration, sampling, thresholding, filtering and sensor interfacing.'],
+DIGITAL:['Logic ICs or microcontroller, switches, LEDs, display and clock source.','Logic design, timing, state machines, debouncing and digital interfaces.'],
+POWER:['Current-limited DC supply, regulator/controller, protection and measurement tools.','Power budgeting, ripple, efficiency, thermal checks and protection.'],
+EMBEDDED:['Arduino/ESP32/STM32-class board, programmer, sensors and serial monitor.','GPIO, timers, interrupts, buses, firmware structure and debugging.'],
+COMMUNICATION:['Two compatible radio/serial nodes, antennas where applicable and a packet monitor.','Protocol framing, addressing, link budget, reliability and error handling.'],
+RF:['RF module or SDR, suitable antenna/load, filters and spectrum/VNA access.','Impedance, matching, spectrum, gain, noise and RF measurement practice.'],
+ROBOTICS:['Microcontroller, motor driver, sensors, chassis/actuators and separate motor supply.','Sensing, actuation, kinematics, feedback and safe motion control.'],
+CONTROL:['Controller board, sensor feedback, actuator, driver and data logging.','Modelling, feedback, PID tuning, stability and system identification.'],
+DSP:['MCU/DSP/FPGA or PC, sampled signal source, ADC/DAC and analysis software.','Sampling, filtering, FFT, fixed-point effects and performance analysis.'],
+AUTOMATION:['PLC-style controller or MCU, isolated low-voltage I/O, sensors and actuators.','State machines, interlocks, diagnostics, timing and industrial communication.'],
+FPGA:['FPGA development board, HDL toolchain, clock/reset and simulation testbench.','RTL design, timing closure, pipelining, resource use and verification.'],
+BIOMEDICAL:['Approved educational sensor/ECG simulator, isolated front end and signal-processing tools.','Instrumentation, filtering, artefact rejection, calibration and ethical data handling.'],
+VLSI:['HDL simulator/synthesis tools, RTL testbench and FPGA/ASIC learning flow.','Architecture, verification, synthesis, timing, area and power trade-offs.']
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ideas=[];levels.forEach(level=>(source[level]||'').trim().split('\n').filter(Boolean).forEach(row=>{const [name,track,goal]=row.split('|');ideas.push({level,name,track,goal,kit:(tracks[track]||tracks.EMBEDDED)[0],skills:(tracks[track]||tracks.EMBEDDED)[1]});}));
+function render(){const q=search.value.trim().toLowerCase();const list=ideas.filter(x=>(active==='ALL'||x.level===active)&&(!q||(x.name+' '+x.track+' '+x.goal+' '+x.kit+' '+x.skills).toLowerCase().includes(q)));count.textContent=list.length+' of '+ideas.length+' project ideas';grid.innerHTML=list.map(x=>'<article class="idea-card"><div class="idea-card-top"><span class="idea-level">'+x.level+'</span><span class="idea-track">'+esc(x.track)+'</span></div><h2>'+esc(x.name)+'</h2><p>'+esc(x.goal)+'</p><details><summary>Components & learning outcomes</summary><div class="idea-detail"><strong>Suggested starting hardware</strong>'+esc(x.kit)+'<strong>Engineering skills</strong>'+esc(x.skills)+'<strong>Suggested workflow</strong>Draw a block diagram → select and verify parts → simulate where possible → prototype one block at a time → measure and document results.</div></details></article>').join('')||'<div class="idea-empty">No matching ideas. Try another search term or level.</div>';}
+document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+search.addEventListener('input',render);render();
+})();
+</script></body></html>
