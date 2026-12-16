@@ -28,10 +28,22 @@
     <span class="eyebrow">PCB DESIGNING · IDEA → CIRCUIT → BOM → KICAD</span>
     <h1>PCB Designing</h1>
     <p>Choose a guided circuit or launch a full browser-based PCB editor for schematic capture, board layout, routing and fabrication outputs.</p>
-    <div class="pcb-launch-panel">
-      <div><span class="pcb-kicker">PROFESSIONAL DESIGN WORKSPACE</span><strong>Need the complete PCB editor?</strong><small>Open a KiCad-compatible editor in a new tab. Save designs in KiCad project format and continue on desktop KiCad.</small></div>
-      <a class="pcb-launch-button" href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Launch PCB Editor <span>↗</span></a>
-    </div>
+    <section class="ziro-embed-section" aria-labelledby="ziro-embed-title">
+      <div class="ziro-embed-heading">
+        <div><span class="pcb-kicker">POWERED BY ZIRO EDA</span><h2 id="ziro-embed-title">Professional PCB Designer</h2><p>Design schematics and PCB layouts in ZIRO Designer, directly from ElectroGuide.</p></div>
+        <a class="pcb-launch-button" href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      </div>
+      <div class="ziro-embed-frame">
+        <iframe
+          src="https://designer.ziroeda.com/"
+          title="ZIRO Designer — Browser-based PCB design"
+          loading="eager"
+          allow="clipboard-read; clipboard-write; fullscreen"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="ziro-embed-fallback">If the editor does not load inside this page, use <a href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Open ZIRO Designer in a new tab</a>. Some external apps restrict iframe embedding; ElectroGuide cannot override those restrictions.</p>
+    </section>
     <div class="pcb-search">
       <span aria-hidden="true">⌕</span>
       <input id="pcb-search-input" type="search" placeholder="Search a project, e.g. 7-segment, ESP32 sensor, buck converter..." autocomplete="off">
