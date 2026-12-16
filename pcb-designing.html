@@ -88,6 +88,34 @@
 </main>
 
 <footer class="site-footer">ElectroGuide — Learn it. Design it. Build it.</footer>
-<script src="projects-data.js?v=20261216-2"></script><script src="pcb-designing.js?v=20261216-2"></script><script src="pcb-workspace.js?v=20261216-2"></script>
+<script src="projects-data.js?v=20261216-3"></script>
+<script src="pcb-designing.js?v=20261216-3"></script>
+<script src="pcb-workspace.js?v=20261216-3"></script>
+<script>
+/* Independent catalogue recovery: keeps the project list visible if the enhanced PCB script fails. */
+(() => {
+  const grid = document.getElementById('pcb-project-grid');
+  const count = document.getElementById('pcb-count');
+  if (!grid || !count) return;
+  const renderFallback = () => {
+    if (grid.children.length && !/^0 projects$/i.test(count.textContent.trim())) return;
+    const source = Array.isArray(window.ELECTROGUIDE_PROJECTS) ? window.ELECTROGUIDE_PROJECTS : [];
+    if (!source.length) {
+      count.textContent = 'Project catalogue unavailable';
+      grid.innerHTML = '<p class="pcb-empty">The project data did not load. Please try the Project Library page.</p>';
+      return;
+    }
+    const rows = source.slice(0, 60);
+    count.textContent = rows.length + ' projects';
+    grid.innerHTML = rows.map((p, i) => {
+      const level = p[1] === 'BEGINNER' ? 'BEGINNER' : p[1] === 'ADVANCED' ? 'ADVANCED' : 'INTERMEDIATE';
+      const safe = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      return '<article class="pcb-card"><div class="pcb-card-top"><span class="pcb-domain">' + safe(p[1]) + '</span><span class="pcb-level ' + level.toLowerCase() + '">' + level + '</span></div><h3>' + safe(p[2]) + '</h3><p>' + safe(p[3]) + '</p><div class="pcb-card-footer"><span>Components · Connections · Project guide</span><span class="pcb-arrow">→</span></div></article>';
+    }).join('');
+  };
+  renderFallback();
+  window.addEventListener('load', renderFallback, { once: true });
+})();
+</script>
 </body>
 </html>
