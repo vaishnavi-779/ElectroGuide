@@ -37,6 +37,19 @@
     </div>
   </section>
 
+  <section class="pcb-workspace" aria-labelledby="pcb-workspace-title">
+    <div class="pcb-workspace-heading"><div><span class="pcb-kicker">INTERACTIVE STARTER WORKSPACE</span><h2 id="pcb-workspace-title">Build a simple board layout</h2><p>Add parts, move them on the board, connect pads and export a layout preview. This is a learning editor; run electrical checks in a full EDA tool before fabrication.</p></div><a class="pcb-launch-button" href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Open full PCB editor ↗</a></div>
+    <div class="pcb-workbench">
+      <aside class="pcb-palette"><strong>Component palette</strong>
+        <button type="button" data-add="ESP32 module">＋ ESP32 module</button><button type="button" data-add="Resistor">＋ Resistor</button><button type="button" data-add="LED">＋ LED</button><button type="button" data-add="3-pin sensor">＋ 3-pin sensor</button><button type="button" data-add="Power connector">＋ Power connector</button>
+        <div class="pcb-tool-actions"><button type="button" id="pcb-route-toggle" aria-pressed="false">Start routing</button><button type="button" id="pcb-undo">Undo last trace</button><button type="button" id="pcb-clear">Clear board</button><button type="button" id="pcb-export-svg">Export SVG</button><button type="button" id="pcb-save-json">Save layout JSON</button></div>
+        <p id="pcb-workspace-status" role="status">Add a component to begin. Drag parts to position them.</p>
+      </aside>
+      <div class="pcb-board-wrap"><svg id="pcb-board" viewBox="0 0 900 520" role="img" aria-label="Interactive PCB board canvas"><defs><pattern id="pcb-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dfe6eb" stroke-width="1"/></pattern></defs><rect x="1" y="1" width="898" height="518" rx="10" fill="#fbfcfd" stroke="#9eabb5" stroke-width="2"/><rect x="2" y="2" width="896" height="516" rx="9" fill="url(#pcb-grid-pattern)"/><g id="pcb-traces"></g><g id="pcb-parts"></g></svg></div>
+    </div>
+    <small class="pcb-workspace-note">Learning prototype only: no schematic capture, electrical-rule checking, copper pours, verified footprints or manufacturing outputs. Use the full editor and verify every connection against datasheets.</small>
+  </section>
+
   <section class="pcb-intro">
     <div><strong>START HERE</strong><h2>Basic PCB projects for beginners</h2></div>
     <p>Start with simple circuits, then move toward embedded, analog, communication and power designs. Each project will later open into its complete component list, exact connections, calculations and KiCad handoff.</p>
@@ -62,6 +75,6 @@
 </main>
 
 <footer class="site-footer">ElectroGuide — Learn it. Design it. Build it.</footer>
-<script src="projects-data.js"></script><script src="pcb-designing.js"></script>
+<script src="projects-data.js"></script><script src="pcb-designing.js"></script><script src="pcb-workspace.js"></script>
 </body>
 </html>
