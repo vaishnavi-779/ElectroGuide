@@ -22,7 +22,7 @@ app.get("/api/health",(req,res)=>{
   res.json({
     ok:true,
     aiConfigured:Boolean(process.env.OPENAI_API_KEY),
-    model:process.env.OPENAI_MODEL||"gpt-5.6-luna"
+    model:process.env.OPENAI_MODEL||"gpt-6-luna"
   });
 });
 
@@ -82,7 +82,7 @@ app.post("/api/ask",async(req,res)=>{
     ];
 
     const response=await client.responses.create({
-      model:process.env.OPENAI_MODEL||"gpt-5.6-luna",
+      model:process.env.OPENAI_MODEL||"gpt-6-luna",
       instructions:SYSTEM_INSTRUCTIONS,
       input
     });
