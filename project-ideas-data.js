@@ -25,7 +25,6 @@ DC motor speed controller|POWER|Control a small DC motor with PWM and compare sp
 Mini traffic light controller|DIGITAL|Implement traffic-light timing as a finite-state machine.
 Automatic street-light prototype|SENSORS|Switch low-voltage lamps based on ambient light and a manual override.
 Battery voltage indicator|ANALOG|Scale a safe low-voltage battery signal and display approximate voltage bands.
-USB-powered 5 V supply monitor|POWER|Measure a regulated 5 V rail and indicate undervoltage or overvoltage.
 Regulated 5 V supply trainer|POWER|Build a low-current regulated supply and study input/output ripple.
 Diode rectifier comparison board|ANALOG|Compare half-wave and bridge rectifier output using a low-voltage AC source.
 Zener diode voltage reference|ANALOG|Build a simple shunt reference and measure load regulation.
