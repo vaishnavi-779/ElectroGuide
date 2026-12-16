@@ -339,9 +339,12 @@
 </main>
 
 <footer class="site-footer">ElectroGuide — Learn it. Design it. Build it.</footer>
-<script src="projects-data.js?v=20261216-4"></script>
-<script src="pcb-designing.js?v=20261216-6"></script>
-<script src="pcb-workspace.js?v=20261216-4"></script>
+<script src="projects-data.js?v=20261216-7"></script>
+<script src="pcb-designing.js?v=20261216-7"></script>
+<script src="pcb-workspace.js?v=20261216-7"></script>
+<template id="pcb-projects-static-template">
+<article class="pcb-card" data-project="library-01">
+  <div class="pcb-card-top"><span class="pcb-domain">BEGINNER</span><span class="pcb-level beginner">BEGINNER</span></template>
 <script>
 /* Independent catalogue recovery: keeps the project list visible if the enhanced PCB script fails. */
 (() => {
@@ -350,6 +353,13 @@
   if (!grid || !count) return;
   const renderFallback = () => {
     if (grid.children.length && !/^0 projects$/i.test(count.textContent.trim())) return;
+    const template = document.getElementById('pcb-projects-static-template');
+    if (template && template.content && template.content.children.length) {
+      grid.innerHTML = '';
+      grid.appendChild(template.content.cloneNode(true));
+      count.textContent = template.content.children.length + ' projects';
+      return;
+    }
     const source = Array.isArray(window.ELECTROGUIDE_PROJECTS) ? window.ELECTROGUIDE_PROJECTS : [];
     if (!source.length) {
       count.textContent = 'Project catalogue unavailable';
