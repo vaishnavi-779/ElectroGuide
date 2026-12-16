@@ -94,8 +94,9 @@ const projects=[
 // Expand the PCB catalogue with the existing ElectroGuide project library.
 // These projects are preserved; they are added here rather than replacing the PCB-specific designs above.
 const existingNames=new Set(projects.map(p=>p.name.toLowerCase()));
-if(typeof PROJECTS !== 'undefined' && Array.isArray(PROJECTS) && PROJECTS.length){
- PROJECTS.forEach(x=>{
+const sourceProjects = Array.isArray(window.ELECTROGUIDE_PROJECTS) ? window.ELECTROGUIDE_PROJECTS : (typeof PROJECTS !== 'undefined' && Array.isArray(PROJECTS) ? PROJECTS : []);
+if(sourceProjects.length){
+ sourceProjects.forEach(x=>{
    const name=x[2]; if(!name || existingNames.has(name.toLowerCase())) return;
    const sourceLevel=x[1];
    const level=sourceLevel==='BEGINNER'?'BEGINNER':sourceLevel==='ADVANCED'?'ADVANCED':'INTERMEDIATE';
