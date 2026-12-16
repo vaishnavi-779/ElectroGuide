@@ -199,5 +199,8 @@ Formal verification of an AXI peripheral|VLSI|Specify bus properties and use ass
 Chiplet interconnect and NoC performance simulator|VLSI|Model traffic, routing, congestion and latency across a tiled system.
 EMI/EMC pre-compliance measurement platform|ANALOG|Build a low-voltage conducted-noise measurement setup and compare filter/layout changes.
 High-speed PCB signal-integrity evaluation board|EMBEDDED|Evaluate controlled impedance, return paths, crosstalk and eye diagrams on a safe test board.
+Automotive radar perception pipeline|DSP|Process recorded radar point clouds for object detection and tracking in an offline research pipeline.
+Real-time Ethernet TSN endpoint|COMMUNICATION|Prototype time-aware scheduling, synchronisation and deterministic traffic on a controlled lab network.
+Hardware-in-the-loop power converter validation|POWER|Connect a simulated plant to a low-voltage controller and validate control and fault responses.
 `
 };
