@@ -150,6 +150,9 @@ Pulse oximeter signal-processing demonstrator|BIOMEDICAL|Process red and infrare
 FPGA image-processing pipeline|FPGA|Implement streaming filters and edge detection with pipelined pixel processing.
 ASIC RTL design and verification mini-flow|VLSI|Write synthesizable RTL, build testbenches and inspect synthesis area and timing reports.
 Low-power sensor node with energy harvesting|POWER|Combine energy storage, duty cycling and sensor sampling to extend autonomous operation.
+High-speed PCB signal-integrity evaluation board|EMBEDDED|Evaluate controlled impedance, return paths, crosstalk and eye diagrams on a safe test board.
+Automotive radar perception pipeline|DSP|Process recorded radar point clouds for object detection and tracking in an offline research pipeline.
+Hardware-in-the-loop power converter validation|POWER|Connect a simulated plant to a low-voltage controller and validate control and fault responses.
 `,
 EXPERT: `
 Custom RISC-V SoC with bus fabric|VLSI|Integrate a RISC-V core, memory map, peripherals and verification environment into a complete SoC.
