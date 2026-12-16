@@ -145,20 +145,36 @@ function openProject(id){
  const p=projects.find(x=>x.id===id); if(!p)return; selected=p;
  const old=document.getElementById('pcb-detail'); if(old)old.remove();
  const detail=document.createElement('section'); detail.id='pcb-detail'; detail.className='pcb-detail';
- detail.innerHTML=`<div class="pcb-detail-head"><div><span class="pcb-kicker">${esc(p.domain)} · ${esc(p.level)}</span><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p></div><button id="pcb-close" class="pcb-close" aria-label="Close project details">×</button></div>
- <div class="pcb-design-flow"><span class="active">01 Components</span><span class="active">02 Connections</span><span class="active">03 BOM</span><span>04 KiCad</span><span>05 PCB</span></div>
- <div class="pcb-section"><div class="pcb-section-title"><span>01</span><h3>Components & KiCad names</h3></div>
- <div class="pcb-table-wrap"><table class="pcb-table"><thead><tr><th>Ref</th><th>Component</th><th>Qty</th><th>Value / Part</th><th>KiCad symbol</th><th>Purpose</th></tr></thead><tbody>${p.components.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><code>${esc(r[4])}</code></td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table></div></div>
- <div class="pcb-section"><div class="pcb-section-title"><span>02</span><h3>Connection guide</h3></div>
+ const isEsp32=/esp32/i.test(p.name+' '+p.id);
+ const componentCards=p.components.map((r,i)=>`<article class="pcb-component-card"><div class="pcb-component-index">0${i+1}</div><div><strong>${esc(r[1])}</strong><span class="pcb-component-ref">${esc(r[0])} · Qty ${esc(r[2])}</span><p>${esc(r[5])}</p><code>${esc(r[3])}</code></div></article>`).join('');
+ const architecture=isEsp32?`<div class="pcb-architecture">
+   <div class="pcb-arch-node controller"><span class="pcb-arch-tag">MAIN CONTROLLER</span><strong>ESP32-WROOM</strong><small>Wi-Fi · Bluetooth · GPIO · ADC</small></div>
+   <div class="pcb-arch-bus"><span>I²C BUS</span><i></i><small>SDA · GPIO 21 &nbsp; / &nbsp; SCL · GPIO 22</small></div>
+   <div class="pcb-arch-node sensor"><span class="pcb-arch-tag">SENSOR MODULE</span><strong>BME280</strong><small>Temperature · Humidity · Pressure</small></div>
+   <div class="pcb-arch-power"><b>POWER RAIL</b><span>Regulated 3.3 V → ESP32 + Sensor</span><small>Common ground · Local decoupling</small></div>
+ </div>`:`<div class="pcb-architecture generic"><div class="pcb-arch-node controller"><span class="pcb-arch-tag">PROJECT BLOCKS</span><strong>${esc(p.components[0]?.[1]||'Input / Controller')}</strong><small>${esc(p.components[0]?.[5]||'Main circuit stage')}</small></div><div class="pcb-arch-bus"><span>SIGNAL / POWER CONNECTIONS</span><i></i><small>Follow the connection guide and selected component datasheets</small></div><div class="pcb-arch-node sensor"><span class="pcb-arch-tag">OUTPUT / INTERFACE</span><strong>${esc(p.components[p.components.length-1]?.[1]||'Output stage')}</strong><small>${esc(p.components[p.components.length-1]?.[5]||'System output')}</small></div></div>`;
+ detail.innerHTML=`<div class="pcb-detail-topline"><span>ENGINEERING PROJECT FILE</span><span class="pcb-live-dot">DESIGN REFERENCE</span></div>
+ <div class="pcb-detail-head"><div><span class="pcb-kicker">${esc(p.domain)} · ${esc(p.level)} LEVEL</span><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p></div><button id="pcb-close" class="pcb-close" aria-label="Close project details">×</button></div>
+ <div class="pcb-project-stats"><div><span>COMPONENTS</span><strong>${p.components.length}</strong></div><div><span>DESIGN LEVEL</span><strong>${esc(p.level)}</strong></div><div><span>DESIGN DOMAIN</span><strong>${esc(p.domain)}</strong></div><div><span>DELIVERABLE</span><strong>PCB + BOM</strong></div></div>
+ <div class="pcb-design-flow"><span class="active">01 Overview</span><span class="active">02 Architecture</span><span class="active">03 Components</span><span class="active">04 Connections</span><span>05 PCB Layout</span></div>
+ <div class="pcb-section"><div class="pcb-section-title"><span>01</span><h3>System architecture</h3></div><p class="pcb-section-intro">Functional view of the main circuit blocks and how signals and power move through the design.</p>${architecture}</div>
+ <div class="pcb-section"><div class="pcb-section-title"><span>02</span><h3>Component specification</h3></div><p class="pcb-section-intro">Review each part, its designator, quantity and role before creating the schematic.</p><div class="pcb-component-grid">${componentCards}</div></div>
+ <div class="pcb-section"><div class="pcb-section-title"><span>03</span><h3>Pin-to-pin connection guide</h3></div><p class="pcb-section-intro">Use these connections as a starting reference. Confirm the exact module pinout before wiring or fabrication.</p>
  <div class="connection-list">${p.components.map(r=>`<div class="connection-row"><strong>${esc(r[0])} · ${esc(r[1])}</strong><span>${esc(r[6])}</span></div>`).join('')}</div></div>
- <div class="pcb-section"><div class="pcb-section-title"><span>03</span><h3>Engineering BOM</h3></div>
- <div class="pcb-table-wrap"><table class="pcb-table bom-table"><thead><tr><th>Ref</th><th>Component</th><th>Qty</th><th>Value / Part</th><th>KiCad symbol</th><th>Purpose</th></tr></thead><tbody>${p.components.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><code>${esc(r[4])}</code></td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table></div>
- <div class="pcb-engineering-note"><b>Design note:</b> ${esc(p.notes)}</div></div>
- <div class="pcb-detail-actions"><button id="pcb-export" class="pcb-action primary">Export BOM CSV</button><a class="pcb-action primary" href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Open full PCB editor ↗</a></div>
- <div id="pcb-stage-status" class="pcb-stage-status">Open the full editor to create or edit a native KiCad-compatible design. ElectroGuide provides the guided project reference and BOM.</div>`;
+ <div class="pcb-section"><div class="pcb-section-title"><span>04</span><h3>Engineering bill of materials</h3></div>
+ <div class="pcb-table-wrap"><table class="pcb-table bom-table"><thead><tr><th>Ref</th><th>Component</th><th>Qty</th><th>Value / Part</th><th>KiCad symbol</th><th>Purpose</th></tr></thead><tbody>${p.components.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><code>${esc(r[4])}</code></td><td>${esc(r[5])}</td></tr>`).join('')}</tbody></table></div>
+ <div class="pcb-engineering-note"><b>Engineering consideration:</b> ${esc(p.notes)}</div></div>
+ <div class="pcb-section"><div class="pcb-section-title"><span>05</span><h3>Recommended build sequence</h3></div><div class="pcb-build-steps">
+ <div><b>01</b><strong>Verify components</strong><span>Confirm exact part numbers, voltage ratings and datasheets.</span></div>
+ <div><b>02</b><strong>Draw schematic</strong><span>Place symbols, assign references and label every net.</span></div>
+ <div><b>03</b><strong>Assign footprints</strong><span>Match footprints to the actual modules and parts being purchased.</span></div>
+ <div><b>04</b><strong>Route the PCB</strong><span>Set board outline, clearances, track widths and ground strategy.</span></div>
+ <div><b>05</b><strong>Run design checks</strong><span>Run ERC and DRC, inspect the 3D view and verify before fabrication.</span></div>
+ </div></div>
+ <div class="pcb-detail-actions"><button id="pcb-export" class="pcb-action primary">Export BOM CSV</button><a class="pcb-action primary" href="https://designer.ziroeda.com/" target="_blank" rel="noopener noreferrer">Open PCB design workspace ↗</a></div>
+ <div id="pcb-stage-status" class="pcb-stage-status">This is an engineering reference, not a verified manufacturing design. Validate the schematic, footprints, electrical ratings and design rules in your EDA tool.</div>`;
  document.querySelector('.pcb-library').appendChild(detail);
  document.getElementById('pcb-close').onclick=()=>detail.remove();
- document.getElementById('pcb-stage-status').textContent='Use the full editor to create or open a real KiCad-compatible schematic and PCB. Check component datasheets and design rules before fabrication.';
  document.getElementById('pcb-export').onclick=()=>exportBom(p);
  detail.scrollIntoView({behavior:'smooth',block:'start'});
 }
