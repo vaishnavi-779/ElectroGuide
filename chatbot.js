@@ -106,5 +106,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  addMessage('Hi! 👋 I’m ElectroGuide Assistant. Ask me about basic electronics, components, Arduino, ESP32, IoT or PCB design.', 'bot');
 });
